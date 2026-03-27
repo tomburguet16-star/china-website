@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China: Between Tradition & Hypermodernity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C9272B;
+    --gold: #D4A017;
+    --deep-red: #8B0000;
+    --ink: #1A1209;
+    --cream: #FAF6EE;
+    --warm-gray: #6B6355;
+    --light: #FDF9F2;
+    --accent-teal: #1A7A6B;
+    --section-gap: 100px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,18,9,0.92);
+    backdrop-filter: blur(12px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+    border-bottom: 1px solid rgba(212,160,23,0.25);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0D0906 0%, #1F0B0B 50%, #0A1A14 100%);
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1600&q=80');
+    background-size: cover; background-position: center;
+    opacity: 0.22;
+    filter: saturate(0.6);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 80% 50%, rgba(201,39,43,0.15) 0%, transparent 55%),
+      radial-gradient(circle at 20% 80%, rgba(212,160,23,0.1) 0%, transparent 45%);
+  }
+  /* Decorative Chinese lantern circles */
+  .lantern {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(212,160,23,0.2);
+  }
+  .lantern:nth-child(1) { width:500px; height:500px; top:-100px; right:-100px; }
+  .lantern:nth-child(2) { width:350px; height:350px; top:50px; right:50px; border-color: rgba(201,39,43,0.15); }
+  .lantern:nth-child(3) { width:200px; height:200px; top:150px; right:175px; border-color: rgba(212,160,23,0.3); }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 8%;
+    max-width: 750px;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content:''; display:block; width:32px; height:1px; background:var(--gold);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 28px;
+  }
+  .hero-title .accent { color: var(--red); font-style: italic; }
+  .hero-sub {
+    font-size: 1.1rem; font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 48px;
+  }
+  .hero-facts {
+    display: flex; gap: 40px; flex-wrap: wrap;
+  }
+  .fact-item { text-align: left; }
+  .fact-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+  .fact-label {
+    font-size: 0.78rem; color: rgba(255,255,255,0.45);
+    font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .scroll-hint {
+    position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.35); font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; z-index: 2;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: ''; display: block;
+    width: 1px; height: 48px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── GENERIC SECTION STYLES ── */
+  section { padding: 90px 8%; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--red);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content:''; display:block; width:24px; height:1px; background: var(--red); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .section-title .em { color: var(--red); font-style: italic; }
+  .section-intro {
+    font-size: 1.05rem; line-height: 1.75;
+    color: var(--warm-gray);
+    max-width: 650px;
+    margin-bottom: 60px;
+  }
+
+  /* ── FOOD SECTION ── */
+  #food { background: #fff; }
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .food-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--light);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .food-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.12); }
+  .food-img {
+    width: 100%; height: 200px;
+    object-fit: cover; display: block;
+  }
+  .food-body { padding: 20px; }
+  .food-tag {
+    display: inline-block;
+    background: var(--red); color: #fff;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .food-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    margin-bottom: 8px; color: var(--ink);
+  }
+  .food-desc { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.6; }
+  .food-funfacts {
+    margin-top: 60px;
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 40px 48px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px;
+  }
+  .funfact-item { display: flex; gap: 16px; align-items: flex-start; }
+  .funfact-icon { font-size: 2rem; flex-shrink: 0; }
+  .funfact-text h4 { color: var(--gold); font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+  .funfact-text p { color: rgba(255,255,255,0.6); font-size: 0.83rem; line-height: 1.55; }
+
+  /* ── PLACES ── */
+  #places { background: var(--light); }
+  .places-hero-img {
+    width: 100%; height: 420px; object-fit: cover;
+    border-radius: 20px; margin-bottom: 60px;
+    display: block;
+  }
+  .places-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 768px) { .places-grid { grid-template-columns: 1fr; } }
+  .place-card {
+    border-radius: 16px; overflow: hidden;
+    position: relative; cursor: default;
+    height: 320px;
+  }
+  .place-card img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s;
+    display: block;
+  }
+  .place-card:hover img { transform: scale(1.06); }
+  .place-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,6,0,0.88) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px;
+  }
+  .place-badge {
+    display: inline-block; background: var(--gold); color: var(--ink);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 4px;
+    margin-bottom: 8px; width: fit-content;
+  }
+  .place-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: #fff; font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .place-desc { font-size: 0.85rem; color: rgba(255,255,255,0.72); line-height: 1.5; }
+
+  /* ── TRADITIONS ── */
+  #traditions { background: #fff; }
+  .traditions-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  @media (max-width: 768px) { .traditions-layout { grid-template-columns: 1fr; } }
+  .traditions-img-wrap { position: relative; }
+  .traditions-img-wrap img {
+    width: 100%; border-radius: 16px; display: block;
+  }
+  .traditions-img-wrap::before {
+    content: '';
+    position: absolute; top: -16px; left: -16px;
+    right: 40px; bottom: 40px;
+    border: 2px solid var(--gold);
+    border-radius: 16px; z-index: -1;
+  }
+  .tradition-items { display: flex; flex-direction: column; gap: 28px; }
+  .tradition-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px; border-radius: 12px;
+    transition: background 0.2s;
+  }
+  .tradition-item:hover { background: var(--light); }
+  .tradition-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: var(--red); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .tradition-item h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+  .tradition-item p { font-size: 0.88rem; color: var(--warm-gray); line-height: 1.6; }
+
+  /* ── FUNNY HABITS ── */
+  #habits { background: var(--ink); }
+  #habits .section-title { color: #fff; }
+  #habits .section-intro { color: rgba(255,255,255,0.55); }
+  .habits-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;
+  }
+  .habit-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 28px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .habit-card:hover { background: rgba(212,160,23,0.08); border-color: rgba(212,160,23,0.3); }
+  .habit-emoji { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+  .habit-title { color: var(--gold); font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+  .habit-text { color: rgba(255,255,255,0.55); font-size: 0.86rem; line-height: 1.65; }
+
+  /* ── MODERN CHINA ── */
+  #modern { background: var(--light); }
+  .modern-header-img {
+    width: 100%; height: 380px; object-fit: cover;
+    border-radius: 20px; margin-bottom: 60px; display: block;
+  }
+  .cities-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    margin-bottom: 56px;
+  }
+  @media (max-width: 900px) { .cities-grid { grid-template-columns: 1fr; } }
+  .city-card { border-radius: 16px; overflow: hidden; position: relative; height: 260px; cursor: default; }
+  .city-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; display: block; }
+  .city-card:hover img { transform: scale(1.07); }
+  .city-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+    padding: 30px 20px 20px;
+  }
+  .city-label h3 { color: #fff; font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; }
+  .city-label p { color: rgba(255,255,255,0.65); font-size: 0.8rem; margin-top: 4px; }
+  .tech-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;
+  }
+  .tech-item {
+    background: var(--ink); border-radius: 14px; padding: 24px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .tech-dot {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--red), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .tech-item h4 { color: var(--gold); font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+  .tech-item p { color: rgba(255,255,255,0.5); font-size: 0.8rem; line-height: 1.5; }
+
+  /* ── CULTURE SHOCK ── */
+  #shock { background: #fff; }
+  .shock-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  @media (max-width: 768px) { .shock-layout { grid-template-columns: 1fr; } }
+  .shock-definition {
+    background: linear-gradient(135deg, var(--red), var(--deep-red));
+    border-radius: 20px; padding: 36px;
+    color: #fff; margin-bottom: 28px;
+  }
+  .shock-definition h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 12px; }
+  .shock-definition p { font-size: 0.95rem; opacity: 0.85; line-height: 1.7; }
+  .tips-list { display: flex; flex-direction: column; gap: 16px; }
+  .tip-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px; border-radius: 12px; border-left: 3px solid var(--gold);
+    background: var(--light);
+  }
+  .tip-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--gold); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+  }
+  .tip-item h4 { font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+  .tip-item p { font-size: 0.83rem; color: var(--warm-gray); line-height: 1.55; }
+  .shock-img { width: 100%; border-radius: 16px; display: block; }
+
+  /* ── CONCLUSION ── */
+  #conclusion {
+    background: linear-gradient(160deg, var(--ink) 0%, #1A0808 100%);
+    text-align: center; padding: 120px 8%;
+    position: relative; overflow: hidden;
+  }
+  #conclusion::before {
+    content: '中国';
+    position: absolute; font-family: 'Noto Serif SC', serif;
+    font-size: 22vw; font-weight: 700;
+    color: rgba(255,255,255,0.03);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    white-space: nowrap; pointer-events: none;
+  }
+  #conclusion .section-label { justify-content: center; color: var(--gold); }
+  #conclusion .section-label::before { background: var(--gold); }
+  #conclusion .section-title { color: #fff; max-width: 700px; margin: 0 auto 24px; }
+  #conclusion p {
+    font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,0.6);
+    max-width: 600px; margin: 0 auto 16px;
+  }
+  .conclusion-tags {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; margin-top: 48px;
+  }
+  .tag {
+    padding: 8px 18px; border-radius: 50px;
+    border: 1px solid rgba(212,160,23,0.35);
+    color: var(--gold); font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .tag:hover { background: rgba(212,160,23,0.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D0906;
+    padding: 28px 8%;
+    display: flex; justify-content: space-between; align-items: center;
+    color: rgba(255,255,255,0.3); font-size: 0.78rem;
+  }
+  footer span { color: var(--red); }
+
+  /* ── DIVIDER ── */
+  .gold-divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--red), var(--gold));
+    margin: 28px 0;
+    border-radius: 2px;
+  }
+
+  /* ── ANIMATIONS on scroll ── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE NAV ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-facts { gap: 24px; }
+    .food-funfacts { padding: 28px 24px; }
+  }
+  /* ── SHARE BANNER ── */
+  .share-banner {
+    position: fixed; bottom: 20px; right: 20px; z-index: 200;
+    background: var(--ink); border: 1px solid var(--gold);
+    border-radius: 14px; padding: 16px 20px;
+    max-width: 320px; box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .share-banner h4 { color: var(--gold); font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; }
+  .share-banner p { color: rgba(255,255,255,0.7); font-size: 0.78rem; line-height: 1.55; margin-bottom: 8px; }
+  .share-banner a { color: var(--gold); font-weight: 600; font-size: 0.78rem; }
+  .share-banner .close-btn {
+    position: absolute; top: 10px; right: 14px;
+    background: none; border: none; color: rgba(255,255,255,0.4);
+    cursor: pointer; font-size: 1.1rem;
+  }
+  .share-banner .close-btn:hover { color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<!-- SHARE BANNER -->
+<div class="share-banner" id="shareBanner">
+  <button class="close-btn" onclick="document.getElementById('shareBanner').style.display='none'">✕</button>
+  <h4>📤 Partager en permanent</h4>
+  <p><strong style="color:#fff;">Option 1 — Gratuit &amp; permanent :</strong><br>
+  Va sur <a href="https://github.com" target="_blank">github.com</a> → crée un compte → New repository → Upload le fichier <code style="color:var(--gold);">index.html</code> (renomme-le ainsi) → Settings → Pages → Branch: main → Save.<br>
+  <span style="color:rgba(255,255,255,0.5);">Lien permanent : <em>tonnom.github.io/nomdurepo</em></span></p>
+  <p style="margin-top:8px;"><strong style="color:#fff;">Option 2 — Lien 24h rapide :</strong><br>
+  <a href="https://tiiny.host" target="_blank">tiiny.host</a> — glisse le fichier HTML, lien valable 24h gratuit.</p>
+</div>
+
+<nav>
+  <div class="nav-logo">Show Me <span>The World</span> — China</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#food">Food</a></li>
+    <li><a href="#places">Places</a></li>
+    <li><a href="#traditions">Culture</a></li>
+    <li><a href="#habits">Habits</a></li>
+    <li><a href="#modern">Modern China</a></li>
+    <li><a href="#shock">Travel Tips</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="lantern"></div>
+  <div class="lantern"></div>
+  <div class="lantern"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Show Me The World — University Project</p>
+    <h1 class="hero-title">
+      China:<br>Between<br><span class="accent">Tradition</span><br>&amp; Hypermodernity
+    </h1>
+    <p class="hero-sub">
+      A country of 5,000 years of history, where ancient temples stand next to neon-lit skyscrapers. From the silence of the Great Wall to the buzzing streets of Shanghai — welcome to the most fascinating country on Earth.
+    </p>
+    <div class="hero-facts">
+      <div class="fact-item">
+        <span class="fact-num">1.4B</span>
+        <span class="fact-label">Population</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num">5,000+</span>
+        <span class="fact-label">Years of History</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num">34</span>
+        <span class="fact-label">Provinces &amp; Regions</span>
+      </div>
+      <div class="fact-item">
+        <span class="fact-num">#2</span>
+        <span class="fact-label">World Economy</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- FOOD -->
+<section id="food">
+  <div class="reveal">
+    <p class="section-label">🍜 Section 2</p>
+    <h2 class="section-title">Chinese <span class="em">Food</span> Culture</h2>
+    <div class="gold-divider"></div>
+    <p class="section-intro">Chinese cuisine is one of the richest in the world. With over 8 major regional styles, every province has its own flavours, ingredients and cooking techniques. Eating is a social event — a celebration of family and togetherness.</p>
+  </div>
+
+  <div class="food-grid reveal">
+    <div class="food-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" class="food-img" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="Peking Duck" loading="lazy">
+      <div class="food-body">
+        <span class="food-tag">Beijing</span>
+        <div class="food-name">🦆 Peking Duck</div>
+        <p class="food-desc">China's most iconic dish. The duck is roasted until the skin becomes perfectly crispy, then served with thin pancakes, cucumber, and sweet hoisin sauce.</p>
+      </div>
+    </div>
+    <div class="food-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" class="food-img" src="https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&q=80" alt="Dumplings" loading="lazy">
+      <div class="food-body">
+        <span class="food-tag">Nationwide</span>
+        <div class="food-name">🥟 Dumplings (Jiaozi)</div>
+        <p class="food-desc">A beloved comfort food eaten across all of China. Filled with pork, vegetables or shrimp, and served steamed or fried. A must-eat at Chinese New Year!</p>
+      </div>
+    </div>
+    <div class="food-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" class="food-img" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80" alt="Hot Pot" loading="lazy">
+      <div class="food-body">
+        <span class="food-tag">Sichuan</span>
+        <div class="food-name">🫕 Hot Pot</div>
+        <p class="food-desc">A boiling pot of spicy or mild broth sits in the middle of the table. Friends dip meat, tofu and vegetables to cook together. It's an experience, not just a meal!</p>
+      </div>
+    </div>
+    <div class="food-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" class="food-img" src="https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?w=600&q=80" alt="Dim Sum" loading="lazy">
+      <div class="food-body">
+        <span class="food-tag">Canton</span>
+        <div class="food-name">🍱 Dim Sum</div>
+        <p class="food-desc">Small dishes served in bamboo baskets — shrimp dumplings, pork buns, rice rolls. A Cantonese brunch tradition shared with jasmine tea. Light, delicate, and delicious.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="food-funfacts reveal">
+    <div class="funfact-item">
+      <span class="funfact-icon">🥢</span>
+      <div class="funfact-text">
+        <h4>Chopsticks Etiquette</h4>
+        <p>Never stick chopsticks upright in rice — it looks like incense at a funeral. Always pass food with both hands to show respect.</p>
+      </div>
+    </div>
+    <div class="funfact-item">
+      <span class="funfact-icon">🌶️</span>
+      <div class="funfact-text">
+        <h4>Regional Differences</h4>
+        <p>Sichuan food is fiery hot, Cantonese is mild and fresh, Northern cuisine is wheat-based. The same country, totally different plates!</p>
+      </div>
+    </div>
+    <div class="funfact-item">
+      <span class="funfact-icon">🫱</span>
+      <div class="funfact-text">
+        <h4>Sharing is Caring</h4>
+        <p>In China, meals are always shared. Everyone orders multiple dishes placed in the center — you eat a little of everything together.</p>
+      </div>
+    </div>
+    <div class="funfact-item">
+      <span class="funfact-icon">🍵</span>
+      <div class="funfact-text">
+        <h4>Tea Over Everything</h4>
+        <p>Tea is served before meals, during and after. Green, oolong, white — China has been cultivating tea for over 4,000 years. It's a philosophy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACES -->
+<section id="places">
+  <div class="reveal">
+    <p class="section-label">🏯 Section 3</p>
+    <h2 class="section-title">Places to <span class="em">Visit</span></h2>
+    <div class="gold-divider"></div>
+    <p class="section-intro">China is enormous — you could travel for months and still not see everything. From ancient historical sites to breathtaking natural landscapes, here are the unmissable destinations.</p>
+  </div>
+
+  <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" class="places-hero-img reveal" src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?w=1400&q=80" alt="Great Wall of China">
+
+  <div class="places-grid reveal">
+    <div class="place-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" src="https://images.unsplash.com/photo-1508804052814-cd3ba865a116?w=800&q=80" alt="Great Wall" loading="lazy">
+      <div class="place-overlay">
+        <span class="place-badge">Historical</span>
+        <div class="place-name">🧱 The Great Wall</div>
+        <p class="place-desc">Over 21,000 km long, built over centuries to protect China. One of the greatest engineering achievements in human history. Visible from space!</p>
+      </div>
+    </div>
+    <div class="place-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" src="https://images.pexels.com/photos/2846217/pexels-photo-2846217.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Forbidden City" loading="lazy">
+      <div class="place-overlay">
+        <span class="place-badge">Historical</span>
+        <div class="place-name">🏯 The Forbidden City</div>
+        <p class="place-desc">Located in Beijing, this imperial palace was home to 24 emperors. With 9,999 rooms, it's the largest palace complex in the world.</p>
+      </div>
+    </div>
+    <div class="place-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80" alt="Zhangjiajie" loading="lazy">
+      <div class="place-overlay">
+        <span class="place-badge">Nature</span>
+        <div class="place-name">🌿 Zhangjiajie</div>
+        <p class="place-desc">The floating sandstone pillars that inspired Avatar's Pandora. Misty, dramatic, and completely otherworldly — one of China's most unique landscapes.</p>
+      </div>
+    </div>
+    <div class="place-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" src="https://images.pexels.com/photos/1366909/pexels-photo-1366909.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Guilin" loading="lazy">
+      <div class="place-overlay">
+        <span class="place-badge">Nature</span>
+        <div class="place-name">🌊 Guilin &amp; Li River</div>
+        <p class="place-desc">Karst mountains reflected in emerald-green rivers. This dreamlike scenery appears on the 20-yuan banknote. Best seen by boat at sunrise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRADITIONS -->
+<section id="traditions">
+  <div class="reveal">
+    <p class="section-label">🎎 Section 4</p>
+    <h2 class="section-title">Traditions &amp; <span class="em">Culture</span></h2>
+    <div class="gold-divider"></div>
+  </div>
+
+  <div class="traditions-layout reveal">
+    <div class="traditions-img-wrap">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=800&q=80" alt="Chinese New Year Lanterns" loading="lazy">
+    </div>
+
+    <div class="tradition-items">
+      <div class="tradition-item">
+        <div class="tradition-icon">🧧</div>
+        <div>
+          <h3>Chinese New Year</h3>
+          <p>The most important celebration in China! Families reunite for a big dinner, children receive red envelopes with money, and cities light up with fireworks. The date changes every year based on the lunar calendar.</p>
+        </div>
+      </div>
+      <div class="tradition-item">
+        <div class="tradition-icon">🔴</div>
+        <div>
+          <h3>The Power of Red</h3>
+          <p>Red is everywhere in Chinese culture — at weddings, festivals, and decorations. It symbolises good luck, happiness and prosperity. You'll never see red at a funeral, though!</p>
+        </div>
+      </div>
+      <div class="tradition-item">
+        <div class="tradition-icon">👨‍👩‍👧</div>
+        <div>
+          <h3>Family &amp; Respect</h3>
+          <p>Rooted in Confucian values, Chinese society places enormous importance on family. Respecting elders is not optional — it is a core cultural value passed down through generations.</p>
+        </div>
+      </div>
+      <div class="tradition-item">
+        <div class="tradition-icon">🍵</div>
+        <div>
+          <h3>The Art of Tea</h3>
+          <p>Tea culture in China is almost 5,000 years old. The traditional tea ceremony (Gongfu Cha) is a slow, mindful ritual — the opposite of a quick coffee! It's about patience, harmony, and connection.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNNY HABITS -->
+<section id="habits">
+  <div class="reveal">
+    <p class="section-label" style="color:var(--gold);">😂 Section 5</p>
+    <h2 class="section-title">Funny &amp; <span class="em">Surprising</span> Habits</h2>
+    <div class="gold-divider"></div>
+    <p class="section-intro">China can feel like another planet to first-time visitors. Here are some everyday things that might surprise — or amuse — a European traveller!</p>
+  </div>
+
+  <div class="habits-grid reveal">
+    <div class="habit-card">
+      <span class="habit-emoji">📱</span>
+      <div class="habit-title">QR Codes Everywhere</div>
+      <p class="habit-text">In China, you don't use a wallet. You use your phone. Every restaurant, market stall, or taxi accepts WeChat Pay or Alipay — just scan a code. Cash? Almost nobody uses it anymore!</p>
+    </div>
+    <div class="habit-card">
+      <span class="habit-emoji">💬</span>
+      <div class="habit-title">WeChat Does Everything</div>
+      <p class="habit-text">WeChat is not just a messaging app. It's your bank, social media, food delivery, taxi service, and government ID all in one. Europeans use 10 apps — Chinese people use one!</p>
+    </div>
+    <div class="habit-card">
+      <span class="habit-emoji">🔊</span>
+      <div class="habit-title">Loud is Normal</div>
+      <p class="habit-text">Loud conversations, loud restaurant tables, speaking on speakerphone in public — this is completely normal! It's not rude, it's just a very different approach to personal space.</p>
+    </div>
+    <div class="habit-card">
+      <span class="habit-emoji">🌞</span>
+      <div class="habit-title">Avoiding the Sun</div>
+      <p class="habit-text">While Europeans sunbathe, many Chinese women carry umbrellas on sunny days to protect their skin. Light skin has traditionally been seen as a sign of beauty in Chinese culture.</p>
+    </div>
+    <div class="habit-card">
+      <span class="habit-emoji">🚇</span>
+      <div class="habit-title">Insane Crowds</div>
+      <p class="habit-text">Chinese train stations, metro systems and public spaces can be packed with thousands of people. But somehow, it all works — with remarkable efficiency and organisation.</p>
+    </div>
+    <div class="habit-card">
+      <span class="habit-emoji">🥢</span>
+      <div class="habit-title">Slurping = Compliment</h2>
+      <p class="habit-text">In China, slurping your noodles loudly is a sign that you're enjoying the meal! It's not bad manners — it's actually a compliment to the chef. Go ahead, slurp away!</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODERN CHINA -->
+<section id="modern">
+  <div class="reveal">
+    <p class="section-label">🌆 Section 6</p>
+    <h2 class="section-title">Modern China &amp; <span class="em">Technology</span></h2>
+    <div class="gold-divider"></div>
+    <p class="section-intro">China has transformed faster than any country in history. In 40 years, it went from a rural economy to a global tech superpower. These cities show just how far it has come.</p>
+  </div>
+
+  <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" class="modern-header-img reveal" src="https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?w=1400&q=80" alt="Shanghai skyline">
+
+  <div class="cities-grid reveal">
+    <div class="city-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" src="https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?w=800&q=80" alt="Shanghai" loading="lazy">
+      <div class="city-label">
+        <h3>Shanghai</h3>
+        <p>China's financial capital &amp; global megacity</p>
+      </div>
+    </div>
+    <div class="city-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" src="https://images.unsplash.com/photo-1570284613060-766c33850e00?w=800&q=80" alt="Shenzhen" loading="lazy">
+      <div class="city-label">
+        <h3>Shenzhen</h3>
+        <p>The Silicon Valley of China</p>
+      </div>
+    </div>
+    <div class="city-card">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" src="https://images.unsplash.com/photo-1530143584546-02191bc84eb5?w=800&q=80" alt="Beijing" loading="lazy">
+      <div class="city-label">
+        <h3>Beijing</h3>
+        <p>Political capital &amp; cultural heart</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-strip reveal">
+    <div class="tech-item">
+      <div class="tech-dot">🚄</div>
+      <div>
+        <h4>World's Fastest Trains</h4>
+        <p>China has over 42,000 km of high-speed rail — more than the rest of the world combined. Trains travel at 350 km/h.</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-dot">🤖</div>
+      <div>
+        <h4>AI &amp; Smart Cities</h4>
+        <p>Facial recognition, smart traffic lights, AI-powered hospitals. China is testing the city of the future right now.</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-dot">🛸</div>
+      <div>
+        <h4>Space Exploration</h4>
+        <p>China landed a rover on the dark side of the Moon in 2019. It has its own space station and plans to send humans to the Moon.</p>
+      </div>
+    </div>
+    <div class="tech-item">
+      <div class="tech-dot">📦</div>
+      <div>
+        <h4>E-Commerce Giant</h4>
+        <p>China's Singles' Day (Nov 11) generates more sales in one day than Black Friday and Cyber Monday combined worldwide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE SHOCK -->
+<section id="shock">
+  <div class="reveal">
+    <p class="section-label">🌍 Section 7</p>
+    <h2 class="section-title">Culture Shock &amp; <span class="em">Travel Tips</span></h2>
+    <div class="gold-divider"></div>
+    <p class="section-intro">Travelling to China for the first time can feel overwhelming. Understanding what to expect helps you enjoy the experience rather than feel confused.</p>
+  </div>
+
+  <div class="shock-layout reveal">
+    <div>
+      <div class="shock-definition">
+        <h3>💡 What is Culture Shock?</h3>
+        <p>Culture shock is the feeling of disorientation you get when you experience a very different way of life. It can make you feel confused, frustrated, or even a little lost. But it's totally normal — and it goes away once you start to understand!</p>
+      </div>
+
+      <div class="tips-list">
+        <div class="tip-item">
+          <div class="tip-num">1</div>
+          <div>
+            <h4>Learn a Few Words in Mandarin</h4>
+            <p>Even saying "Xièxiè" (thank you) will earn you a big smile. Chinese people deeply appreciate when foreigners make an effort.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">2</div>
+          <div>
+            <h4>Download a VPN</h4>
+            <p>Google, Instagram, and WhatsApp are blocked in China. Use a VPN before you arrive to stay connected with friends and family back home.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">3</div>
+          <div>
+            <h4>Set Up WeChat Pay</h4>
+            <p>Many places don't accept cash or foreign cards. WeChat Pay is essential. Try to set it up before you travel or with help from a local.</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">4</div>
+          <div>
+            <h4>Be Open &amp; Patient</h4>
+            <p>Things might work differently than you expect. Embrace the confusion — the most surprising moments often become your best travel memories!</p>
+          </div>
+        </div>
+        <div class="tip-item">
+          <div class="tip-num">5</div>
+          <div>
+            <h4>Respect Local Customs</h4>
+            <p>Don't photograph people without permission, avoid sensitive political topics, and always remove your shoes when entering someone's home.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" class="shock-img" src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?w=800&q=80" alt="China street market" loading="lazy" style="margin-bottom:24px;">
+      <img onerror="this.onerror=null;this.src='https://placehold.co/800x500/1A1209/D4A017?text=China';" class="shock-img" src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=800&q=80" alt="China neon city" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <div class="reveal">
+    <p class="section-label">🎯 Conclusion</p>
+    <h2 class="section-title">China is Truly <span class="em">One of a Kind</span></h2>
+    <div class="gold-divider" style="margin:20px auto;"></div>
+    <p>China is a land of extraordinary contrasts. Ancient temples and futuristic skyscrapers. Silence and chaos. 5,000 years of tradition and the technology of tomorrow — all in the same country.</p>
+    <p>Whether you go for the food, the history, the landscapes or the people — China will change the way you see the world. It is not just a destination. It is an experience that stays with you forever.</p>
+
+    <div class="conclusion-tags">
+      <span class="tag">🏯 5,000 Years of History</span>
+      <span class="tag">🍜 World's Best Cuisine</span>
+      <span class="tag">🚄 Future Technology</span>
+      <span class="tag">🌿 Stunning Nature</span>
+      <span class="tag">🧧 Rich Traditions</span>
+      <span class="tag">🌆 Incredible Cities</span>
+      <span class="tag">🤝 Warm Hospitality</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>🌏 Show Me The World — China</span>
+  <span>University English Project · B1-B2 Level · <span>ESME</span> 2026</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : '';
+    });
+  });
+</script>
+</body>
+</html>
